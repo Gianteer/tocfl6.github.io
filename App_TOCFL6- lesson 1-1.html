@@ -1,0 +1,714 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Từ mới Đương Đại 6</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.85);
+            --primary: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #818cf8;
+            --vi-color: #34d399;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.12) 0%, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 1rem;
+        }
+        .container { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 1rem; z-index: 10; }
+        .header { display: flex; justify-content: space-between; align-items: center; animation: fadeInDown 0.6s ease-out; padding: 0 0.5rem; }
+        .header h1 { font-size: 1.1rem; font-weight: 600; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+        .counter-badge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: var(--primary); }
+        .card {
+            background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 2.5rem 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6); transition: transform 0.3s ease; position: relative; overflow: hidden; animation: zoomIn 0.5s ease-out;
+        }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+        
+        .top-section { text-align: center; margin-bottom: 2rem; }
+        .chinese-text { font-family: 'Noto Serif SC', serif; font-size: 3.2rem; font-weight: 700; background: linear-gradient(135deg, #fff, #cbd5e1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 4px 15px rgba(0,0,0,0.3); line-height: 1.2; margin-bottom: 0.5rem; }
+        .pinyin-text { font-size: 1.1rem; color: var(--primary); font-weight: 500; letter-spacing: 1px; margin-bottom: 0.8rem; }
+        .meaning-text { font-size: 1.05rem; color: var(--text-muted); line-height: 1.5; font-weight: 500; }
+        
+        .example-section { text-align: left; background: rgba(0,0,0,0.2); padding: 1.2rem; border-radius: 12px; border-left: 3px solid var(--accent); }
+        .ex-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 0.5rem; font-weight: 700; }
+        .ex-cn { font-family: 'Noto Serif SC', serif; font-size: 1.15rem; margin-bottom: 0.5rem; line-height: 1.5; }
+        .ex-en { font-size: 0.95rem; color: var(--text-muted); font-style: italic; margin-bottom: 0.5rem; line-height: 1.4; }
+        .ex-vi { font-size: 0.95rem; color: var(--vi-color); font-weight: 500; line-height: 1.4; }
+        
+        .action-btn { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; border: none; border-radius: 100px; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer; width: 100%; box-shadow: 0 8px 20px -8px var(--accent); transition: all 0.2s ease; animation: fadeInUp 0.6s ease-out; margin-top: 0.5rem; }
+        .action-btn:active { transform: scale(0.96); box-shadow: 0 4px 10px -5px var(--accent); }
+        .action-btn.secondary { background: rgba(255,255,255,0.1); box-shadow: none; border: 1px solid rgba(255,255,255,0.2); }
+        
+        .opt-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-main); padding: 1rem; border-radius: 12px; text-align: left; font-family: 'Inter', sans-serif; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; line-height: 1.4; }
+        .opt-btn:hover:not(:disabled) { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
+        .opt-btn:disabled { cursor: default; }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+        .fade-out { opacity: 0; transform: scale(0.98); transition: all 0.25s ease; }
+        .fade-in { opacity: 1; transform: scale(1); transition: all 0.25s ease; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="vocab-mode">
+        <div class="header">
+            <h1>Từ mới hôm nay</h1>
+            <div class="counter-badge" id="counter-text">0 / 0</div>
+        </div>
+        <div class="card" id="idiom-card">
+            <div class="top-section">
+                <div class="chinese-text" id="chi-text">載入中</div>
+                <div class="pinyin-text" id="pin-text">loading...</div>
+                <div class="meaning-text" id="mean-text">Đang tải...</div>
+            </div>
+            <div class="example-section">
+                <div class="ex-label">Ví dụ (Example)</div>
+                <div class="ex-cn" id="ex-cn-text">...</div>
+                <div class="ex-en" id="ex-en-text">...</div>
+                <div class="ex-vi" id="ex-vi-text">...</div>
+            </div>
+        </div>
+        <button class="action-btn" onclick="nextIdiom()">Học từ tiếp theo</button>
+        <button class="action-btn secondary" onclick="forceStartQuiz()">👉 Chuyển sang Làm Bài Tập</button>
+    </div>
+
+    <div class="container" id="quiz-mode" style="display: none;">
+        <div class="header">
+            <h1>Luyện tập ứng dụng</h1>
+            <div class="counter-badge" id="quiz-counter">0 / 0</div>
+        </div>
+        <div class="card">
+            <div id="q-text" style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 1.5rem; line-height: 1.6;">Câu hỏi...</div>
+            <div id="q-options" style="display: flex; flex-direction: column; gap: 0.8rem;">
+                <!-- Options -->
+            </div>
+            <div id="q-explanation" style="display: none; margin-top: 1.5rem; padding: 1rem; background: rgba(52, 211, 153, 0.1); border-left: 3px solid var(--vi-color); border-radius: 8px; color: var(--text-main); font-size: 0.95rem; line-height: 1.4;">
+            </div>
+            <button class="action-btn" id="next-q-btn" style="display: none; margin-top: 1.5rem;" onclick="nextQuestion()">Câu tiếp theo</button>
+            <button class="action-btn secondary" onclick="backToVocab()" style="margin-top: 1rem;">🔙 Quay lại Học Từ</button>
+        </div>
+    </div>
+
+    <!-- Tải dữ liệu -->
+    <script>
+const idioms = [
+    {
+        chinese: "嚴陣以待", pinyin: "yánzhèn yǐdài",
+        meaning: "be ready for, standing by (Chuẩn bị sẵn sàng, dàn trận chờ địch)",
+        example_cn: "面對即將到來的颱風，全市都嚴陣以待。",
+        example_en: "The entire city is fully prepared for the approaching typhoon.",
+        example_vi: "Đối mặt với cơn bão sắp tới, toàn thành phố đều đã chuẩn bị sẵn sàng."
+    },
+    {
+        chinese: "一技在身", pinyin: "yījì zàishēn",
+        meaning: "to have a skill (Có một nghề/kỹ năng trong tay)",
+        example_cn: "俗話說「一技在身，勝過家財萬貫」。",
+        example_en: "As the saying goes, \"Having a skill is better than having a massive fortune.\"",
+        example_vi: "Tục ngữ có câu \"Có một nghề trong tay, hơn hẳn gia tài vạn bạc\"."
+    },
+    {
+        chinese: "比比皆是", pinyin: "bǐbǐ jiēshì",
+        meaning: "ubiquitous, very common (Đâu đâu cũng có, nhan nhản)",
+        example_cn: "如今在街上，低頭看手機的人比比皆是。",
+        example_en: "Nowadays on the street, people looking down at their phones are ubiquitous.",
+        example_vi: "Ngày nay trên phố, những người cúi đầu bấm điện thoại đâu đâu cũng thấy."
+    },
+    {
+        chinese: "成功之處", pinyin: "chénggōng zhī chù",
+        meaning: "achievement, where it's successful (Điểm thành công)",
+        example_cn: "瑞士教育制度的成功之處為何？",
+        example_en: "Where is the achievement of the Swiss educational system?",
+        example_vi: "Điểm thành công của hệ thống giáo dục Thụy Sĩ là gì?"
+    },
+    {
+        chinese: "中、小型企業", pinyin: "zhōng, xiǎoxíng qǐyè",
+        meaning: "SMEs (Doanh nghiệp vừa và nhỏ)",
+        example_cn: "政府推出新政策來幫助中小型企業。",
+        example_en: "The government introduced a new policy to help SMEs.",
+        example_vi: "Chính phủ đưa ra chính sách mới để giúp đỡ các doanh nghiệp vừa và nhỏ."
+    },
+    {
+        chinese: "職校", pinyin: "zhíxiào",
+        meaning: "vocational school (Trường dạy nghề)",
+        example_cn: "很多學生畢業後選擇念職校。",
+        example_en: "Many students choose to attend a vocational school after graduation.",
+        example_vi: "Nhiều học sinh sau khi tốt nghiệp chọn học trường nghề."
+    },
+    {
+        chinese: "技職", pinyin: "jìzhí",
+        meaning: "technical and vocational career (Kỹ thuật và nghề nghiệp)",
+        example_cn: "技職教育對國家發展很重要。",
+        example_en: "Technical and vocational education is very important to national development.",
+        example_vi: "Giáo dục nghề nghiệp rất quan trọng đối với sự phát triển của quốc gia."
+    },
+    {
+        chinese: "高等", pinyin: "gāoděng",
+        meaning: "advanced, higher (Cấp cao, bậc cao)",
+        example_cn: "這裡有許多高等學府。",
+        example_en: "There are many higher education institutions here.",
+        example_vi: "Nơi đây có rất nhiều cơ sở giáo dục bậc cao."
+    },
+    {
+        chinese: "緊密", pinyin: "jǐnmì",
+        meaning: "tight, close (Khăng khít, chặt chẽ)",
+        example_cn: "兩國之間的合作非常緊密。",
+        example_en: "The cooperation between the two countries is very close.",
+        example_vi: "Sự hợp tác giữa hai quốc gia rất chặt chẽ."
+    },
+    {
+        chinese: "連結", pinyin: "liánjié",
+        meaning: "linking, to link (Liên kết, kết nối)",
+        example_cn: "這個計畫連結了教育與產業。",
+        example_en: "This project linked education with industry.",
+        example_vi: "Kế hoạch này đã kết nối giáo dục và nền công nghiệp."
+    },
+    {
+        chinese: "爭相", pinyin: "zhēngxiāng",
+        meaning: "eagerly (Đua nhau, tranh nhau)",
+        example_cn: "大家都爭相購買這款新手機。",
+        example_en: "Everyone is eagerly competing to buy this new phone.",
+        example_vi: "Mọi người đều đua nhau mua chiếc điện thoại mới này."
+    },
+    {
+        chinese: "典範", pinyin: "diǎnfàn",
+        meaning: "paragon, model, example (Tấm gương, điển hình)",
+        example_cn: "他的行為是我們學習的典範。",
+        example_en: "His behavior is a model for us to learn from.",
+        example_vi: "Hành vi của anh ấy là tấm gương cho chúng ta học tập."
+    },
+    {
+        chinese: "放眼", pinyin: "fàngyǎn",
+        meaning: "looking to, looking toward (Phóng tầm mắt, nhìn ra)",
+        example_cn: "放眼未來，我們還有很多事要做。",
+        example_en: "Looking toward the future, we still have a lot of things to do.",
+        example_vi: "Nhìn về tương lai, chúng ta vẫn còn rất nhiều việc phải làm."
+    },
+    {
+        chinese: "出版", pinyin: "chūbǎn",
+        meaning: "to publish (Xuất bản)",
+        example_cn: "他的新書下個月就會出版。",
+        example_en: "His new book will be published next month.",
+        example_vi: "Cuốn sách mới của anh ấy tháng sau sẽ được xuất bản."
+    },
+    {
+        chinese: "總要", pinyin: "zǒngyào",
+        meaning: "to have to (Dù sao cũng phải, luôn phải)",
+        example_cn: "出門在外，總要小心一點。",
+        example_en: "When traveling away from home, you always have to be a bit careful.",
+        example_vi: "Ra khỏi nhà thì dù sao cũng phải cẩn thận một chút."
+    },
+    {
+        chinese: "直言", pinyin: "zhíyán",
+        meaning: "to speak bluntly (Nói thẳng)",
+        example_cn: "我就直言不諱了，這個計畫行不通。",
+        example_en: "I will speak bluntly, this plan will not work.",
+        example_vi: "Tôi xin nói thẳng luôn, kế hoạch này không khả thi."
+    },
+    {
+        chinese: "分析", pinyin: "fēnxī",
+        meaning: "to analyze (Phân tích)",
+        example_cn: "專家正在分析市場的趨勢。",
+        example_en: "Experts are analyzing the market trends.",
+        example_vi: "Các chuyên gia đang phân tích xu hướng của thị trường."
+    },
+    {
+        chinese: "身為", pinyin: "shēnwéi",
+        meaning: "as, in the capacity of (Với tư cách là...)",
+        example_cn: "身為老師，他對學生非常負責。",
+        example_en: "As a teacher, he is very responsible to his students.",
+        example_vi: "Với tư cách là một giáo viên, anh ấy rất có trách nhiệm với học sinh."
+    },
+    {
+        chinese: "文憑", pinyin: "wénpíng",
+        meaning: "diploma (Bằng cấp)",
+        example_cn: "大學文憑比不上實用技能。",
+        example_en: "A college diploma cannot compare to practical skills.",
+        example_vi: "Bằng đại học không thể so sánh với kỹ năng thực tế."
+    },
+    {
+        chinese: "點出", pinyin: "diǎnchū",
+        meaning: "to point out (Chỉ ra, vạch ra)",
+        example_cn: "報告點出了公司目前的問題。",
+        example_en: "The report pointed out the company's current problems.",
+        example_vi: "Bản báo cáo đã chỉ ra vấn đề hiện tại của công ty."
+    },
+    {
+        chinese: "理論", pinyin: "lǐlùn",
+        meaning: "theory (Lý thuyết)",
+        example_cn: "理論與實務必須結合。",
+        example_en: "Theory and practice must be combined.",
+        example_vi: "Lý thuyết và thực hành bắt buộc phải kết hợp."
+    },
+    {
+        chinese: "製造業", pinyin: "zhìzàoyè",
+        meaning: "manufacturing industry (Ngành sản xuất)",
+        example_cn: "製造業是這個國家的經濟命脈。",
+        example_en: "The manufacturing industry is the economic lifeline of this country.",
+        example_vi: "Ngành sản xuất là huyết mạch kinh tế của quốc gia này."
+    },
+    {
+        chinese: "上工", pinyin: "shànggōng",
+        meaning: "to start work (Bắt đầu làm việc)",
+        example_cn: "技職畢業生一畢業就可上工。",
+        example_en: "Vocational graduates can start work immediately after graduating.",
+        example_vi: "Học sinh tốt nghiệp trường nghề vừa ra trường là có thể làm việc ngay."
+    },
+    {
+        chinese: "關鍵", pinyin: "guānjiàn",
+        meaning: "the key to, key (Mấu chốt, then chốt)",
+        example_cn: "成功的關鍵在於努力不懈。",
+        example_en: "The key to success lies in unremitting efforts.",
+        example_vi: "Mấu chốt của sự thành công nằm ở nỗ lực không ngừng."
+    },
+    {
+        chinese: "案", pinyin: "-àn",
+        meaning: "case (Vụ án, dự án, đề án)",
+        example_cn: "這是一個非常有名的企劃案。",
+        example_en: "This is a very famous planning case.",
+        example_vi: "Đây là một dự án quy hoạch rất nổi tiếng."
+    },
+    {
+        chinese: "投入", pinyin: "tóurù",
+        meaning: "to invest, to throw oneself into (Đầu tư, vùi mình vào)",
+        example_cn: "公司投入了大筆資金做研究。",
+        example_en: "The company invested a large amount of funds to do research.",
+        example_vi: "Công ty đã đầu tư một khoản tiền lớn để nghiên cứu."
+    },
+    {
+        chinese: "研發", pinyin: "yánfā",
+        meaning: "to research and develop, R&D (Nghiên cứu & phát triển)",
+        example_cn: "科技公司非常重視產品的研發。",
+        example_en: "Tech companies highly value product R&D.",
+        example_vi: "Các công ty công nghệ rất chú trọng vào việc nghiên cứu và phát triển sản phẩm."
+    },
+    {
+        chinese: "聘請", pinyin: "pìnqǐng",
+        meaning: "to hire, to employ (Mời làm, tuyển dụng)",
+        example_cn: "學校聘請了外籍老師來教英文。",
+        example_en: "The school hired a foreign teacher to teach English.",
+        example_vi: "Trường học đã tuyển dụng giáo viên nước ngoài đến dạy tiếng Anh."
+    },
+    {
+        chinese: "高階", pinyin: "gāojiē",
+        meaning: "high level, advanced (Cấp cao (nhân sự/chức vụ))",
+        example_cn: "他是這家企業的高階主管。",
+        example_en: "He is a high-level executive at this enterprise.",
+        example_vi: "Anh ấy là quản lý cấp cao của doanh nghiệp này."
+    },
+    {
+        chinese: "人才", pinyin: "réncái",
+        meaning: "talent, people with specialized skills (Nhân tài)",
+        example_cn: "國家需要各種專業人才。",
+        example_en: "The country needs all kinds of specialized talents.",
+        example_vi: "Quốc gia cần các loại nhân tài chuyên môn."
+    },
+    {
+        chinese: "升級", pinyin: "shēngjí",
+        meaning: "to upgrade, to advance (Nâng cấp)",
+        example_cn: "傳統產業需要轉型升級。",
+        example_en: "Traditional industries need to transform and upgrade.",
+        example_vi: "Các ngành công nghiệp truyền thống cần phải chuyển đổi và nâng cấp."
+    }
+];
+
+</script>
+    <script>
+const exercises = [
+    // ---------------- Bài tập Nối / Trắc nghiệm: 放眼 ----------------
+    {
+        type: "mcq",
+        question: "1. 放眼四周，情形各不相同，________",
+        options: [
+            "A. 打工的打工，談戀愛的談戀愛，專心求學的人少之又少。",
+            "B. 不是沉迷手機，就是沉迷桌遊或電玩。",
+            "C. 有人為養家活口喘不過氣，有人則追求名利，是非不明。",
+            "D. 上班時間，各路口等紅燈的機車都嚴陣以待，綠燈一亮，就爭相往前衝。"
+        ],
+        answer: 2, // (C) - from context of matching usually C fits '四周' (around you, people struggling for family or fame). Wait, actually let's provide logical answers.
+        explanation: "Đáp án đúng là C. 'Phóng tầm mắt nhìn xung quanh, hoàn cảnh mỗi người một khác, có người thì chật vật nuôi gia đình, có người lại theo đuổi danh lợi...'"
+    },
+    {
+        type: "mcq",
+        question: "2. 放眼全校，________",
+        options: [
+            "A. 打工的打工，談戀愛的談戀愛，專心求學的人少之又少。",
+            "B. 不是沉迷手機，就是沉迷桌遊或電玩。",
+            "C. 有人為養家活口喘不過氣，有人則追求名利，是非不明。",
+            "D. 上班時間，各路口等紅燈的機車都嚴陣以待。"
+        ],
+        answer: 0,
+        explanation: "Đáp án đúng là A. 'Nhìn ra toàn trường, kẻ thì đi làm thêm, người thì yêu đương, người chuyên tâm học hành lại rất hiếm.'"
+    },
+    {
+        type: "mcq",
+        question: "3. 放眼身旁的人，________",
+        options: [
+            "A. 打工的打工，談戀愛的談戀愛，專心求學的人少之又少。",
+            "B. 不是沉迷手機，就是沉迷桌遊或電玩。",
+            "C. 有人為養家活口喘不過氣，有人則追求名利，是非不明。",
+            "D. 上班時間，各路口等紅燈的機車都嚴陣以待。"
+        ],
+        answer: 1,
+        explanation: "Đáp án đúng là B. 'Nhìn những người xung quanh, không nghiện điện thoại thì cũng nghiện game.'"
+    },
+    {
+        type: "mcq",
+        question: "4. 放眼看去，________",
+        options: [
+            "A. 打工的打工，談戀愛的談戀愛。",
+            "B. 不是沉迷手機，就是沉迷桌遊或電玩。",
+            "C. 有人為養家活口喘不過氣。",
+            "D. 上班時間，各路口等紅燈的機車都嚴陣以待，綠燈一亮，就爭相往前衝。"
+        ],
+        answer: 3,
+        explanation: "Đáp án đúng là D. 'Phóng tầm mắt nhìn ra, giờ đi làm, xe máy chờ đèn đỏ ở các ngã tư đều dàn trận sẵn sàng, đèn xanh vừa sáng là đua nhau phóng lên.'"
+    },
+
+    // ---------------- Bài tập: 點出 ----------------
+    {
+        type: "mcq",
+        question: "5. 為何每年洛桑管理學院出版的世界競爭力報告，總讓各國嚴陣以待？<br>這份報告的重要之處，在於________。",
+        options: [
+            "A. 將各國競爭力的高低，做了清楚的評比排名。",
+            "B. 讓大家知道瑞士在哪裡。",
+            "C. 說明職校畢業生一畢業就能上工。",
+            "D. 點出年輕人不願意去工廠上班。"
+        ],
+        answer: 0,
+        explanation: "Đáp án đúng là A. 'Điểm quan trọng của báo cáo này nằm ở chỗ nó xếp hạng rõ ràng mức độ cạnh tranh của các nước.'"
+    },
+
+    // ---------------- Bài tập: 爭相 ----------------
+    {
+        type: "mcq",
+        question: "6. 可以拿獎學金的人數有限，難怪學生爭相________，申請參加考試。",
+        options: [
+            "A. 上網",
+            "B. 出版",
+            "C. 連結",
+            "D. 投入"
+        ],
+        answer: 0,
+        explanation: "Đáp án đúng là A. 'Số lượng học bổng có hạn, khó trách học sinh đua nhau (爭相) lên mạng đăng ký dự thi.'"
+    },
+
+    // ---------------- Bài tập: 身為 ----------------
+    {
+        type: "mcq",
+        question: "7. 身為職校畢業生，________，能一畢業就上工。",
+        options: [
+            "A. 必須一技在身",
+            "B. 必須要拿大學文憑",
+            "C. 總要嚴陣以待",
+            "D. 理論與實務不重要"
+        ],
+        answer: 0,
+        explanation: "Đáp án đúng là A. 'Với tư cách là học sinh trường nghề, phải có một kỹ năng phòng thân (一技在身), để vừa tốt nghiệp là có thể đi làm.'"
+    },
+
+    // ---------------- Bài tập: 反而 (Ghép câu) ----------------
+    {
+        type: "mcq",
+        question: "8. (反而) 老王夫婦年輕時身體相當差，________",
+        options: [
+            "A. 女兒沒反應，反而是兒子聽不慣，氣得不理老爸。",
+            "B. 比較關心且常在家照顧父母的，反而是女兒。",
+            "C. 反而是年老退休後，比較健康了。",
+            "D. 反而是兒子跟高中就交往的女友，進了職場不到半年，就「有情人終成眷屬」了。"
+        ],
+        answer: 2,
+        explanation: "Đáp án đúng là C. 'Vợ chồng lão Vương lúc trẻ sức khỏe khá kém, ngược lại (反而) sau khi về hưu già đi lại khỏe mạnh hơn.'"
+    },
+    {
+        type: "mcq",
+        question: "9. (反而) 老王替兒子的前途擔憂，當提心吊膽，________",
+        options: [
+            "A. 女兒沒反應，反而是兒子聽不慣，氣得不理老爸。",
+            "B. 比較關心且常在家照顧父母的，反而是女兒。",
+            "C. 對女兒的發展反而是漠不關心。",
+            "D. 反而是年老退休後，比較健康了。"
+        ],
+        answer: 2,
+        explanation: "Đáp án đúng là C. 'Lão Vương lo lắng cho tương lai của con trai, nhưng ngược lại (反而) lại thờ ơ với sự phát triển của con gái.'"
+    },
+
+    // ---------------- Từ dễ nhầm lẫn: 產業 / 行業 / 職業 ----------------
+    {
+        type: "mcq",
+        question: "10. 小林上 [1]____ 學校的時候，念的就是資訊科技，畢業後想在生產電腦產品的 [2]____ 中找工作，因為這種 [3]____ 的公司不少。",
+        options: [
+            "A. [1] 職業 - [2] 產業 - [3] 行業",
+            "B. [1] 產業 - [2] 行業 - [3] 職業",
+            "C. [1] 職業 - [2] 行業 - [3] 產業",
+            "D. [1] 行業 - [2] 產業 - [3] 職業"
+        ],
+        answer: 0,
+        explanation: "Đáp án đúng là A. 職業學校 (trường dạy nghề), 生產...的產業 (ngành công nghiệp sản xuất...), 這種行業 (loại hình kinh doanh/ngành nghề này)."
+    },
+
+    // ---------------- Từ dễ nhầm lẫn: 連結 / 聯絡 ----------------
+    {
+        type: "mcq",
+        question: "11. 今天我們公司電腦的網路有問題，所以無法 [1]____ 到貴公司的網站，我們改用電話 [2]____ ，好嗎？",
+        options: [
+            "A. [1] 聯絡 - [2] 連結",
+            "B. [1] 連結 - [2] 聯絡"
+        ],
+        answer: 1,
+        explanation: "Đáp án đúng là B. 連結 (liên kết - dùng cho web/mạng), 聯絡 (liên lạc - dùng cho con người/điện thoại)."
+    },
+
+    // ---------------- Từ dễ nhầm lẫn: 具有 / 擁有 ----------------
+    {
+        type: "mcq",
+        question: "12. 一個對未來抱持著理想的年輕人，帶著自己所做出來的 [1]____ 多種功能的手機到台灣來發展，雖然他在台灣還沒 [2]____ 自己的公司，但他仍然希望...",
+        options: [
+            "A. [1] 擁有 - [2] 具有",
+            "B. [1] 具有 - [2] 擁有"
+        ],
+        answer: 1,
+        explanation: "Đáp án đúng là B. 具有 (có / mang tính chất - chức năng), 擁有 (sở hữu - tài sản/công ty)."
+    },
+
+    // ---------------- Từ dễ nhầm lẫn: 爭相 / 競爭 ----------------
+    {
+        type: "mcq",
+        question: "13. 在 [1]____ 得很厲害的公司裡，每個員工都 [2]____ 把自己的研究結果拿出來。",
+        options: [
+            "A. [1] 競爭 - [2] 爭相",
+            "B. [1] 爭相 - [2] 競爭"
+        ],
+        answer: 0,
+        explanation: "Đáp án đúng là A. 競爭 (cạnh tranh), 爭相 (đua nhau/tranh nhau làm gì đó)."
+    },
+
+    // ---------------- Từ dễ nhầm lẫn: 身為 / 成為 ----------------
+    {
+        type: "mcq",
+        question: "14. [1]____ 父母，在說話、行為各方面，都要特別注意，才能 [2]____ 孩子學習的典範。",
+        options: [
+            "A. [1] 成為 - [2] 身為",
+            "B. [1] 身為 - [2] 成為"
+        ],
+        answer: 1,
+        explanation: "Đáp án đúng là B. 身為 (với tư cách là), 成為 (trở thành tấm gương)."
+    },
+
+    // ---------------- Từ dễ nhầm lẫn: 點出 / 指出 ----------------
+    {
+        type: "mcq",
+        question: "15. 他婉轉地 [1]____ ，教育部已經很清楚地 [2]____ 義務教育的問題，現在請大家提出解決的辦法。",
+        options: [
+            "A. [1] 指出 - [2] 點出",
+            "B. [1] 點出 - [2] 指出"
+        ],
+        answer: 1,
+        explanation: "Đáp án đúng là B. 點出 (chỉ ra - thường là vạch ra một điểm trọng yếu), 指出 (chỉ ra, đề cập rõ ràng)."
+    },
+
+    // ---------------- Từ dễ nhầm lẫn: 製造 / 建造 ----------------
+    {
+        type: "mcq",
+        question: "16. 這家公司所 [1]____ 的產品，受到全世界的歡迎。該公司決定要 [2]____ 新研究室，來研發更新的產品。",
+        options: [
+            "A. [1] 建造 - [2] 製造",
+            "B. [1] 製造 - [2] 建造"
+        ],
+        answer: 1,
+        explanation: "Đáp án đúng là B. 製造 (sản xuất - sản phẩm), 建造 (xây dựng - công trình/phòng nghiên cứu)."
+    },
+
+    // ---------------- Từ dễ nhầm lẫn: 通常 / 經常 / 平常 ----------------
+    {
+        type: "mcq",
+        question: "17. [1]____ 我 [2]____ 到公園去慢跑，但是 [3]____ 週末的時候我不去，因為人太多了。",
+        options: [
+            "A. [1] 平常 - [2] 通常 - [3] 經常",
+            "B. [1] 平常 - [2] 經常 - [3] 通常",
+            "C. [1] 經常 - [2] 平常 - [3] 通常"
+        ],
+        answer: 1,
+        explanation: "Đáp án đúng là B. 平常 (bình thường/ngày thường), 經常 (thường xuyên đi bộ), 通常 (thông thường vào cuối tuần thì...)."
+    },
+
+    // ---------------- Từ dễ nhầm lẫn: 訓練 / 練習 ----------------
+    {
+        type: "mcq",
+        question: "18. 雖然運動員在接受教練 [1]____ 時很認真，但回家後也要自己多 [2]____ 才行。",
+        options: [
+            "A. [1] 練習 - [2] 訓練",
+            "B. [1] 訓練 - [2] 練習"
+        ],
+        answer: 1,
+        explanation: "Đáp án đúng là B. 訓練 (huấn luyện - từ huấn luyện viên), 練習 (luyện tập - tự bản thân làm)."
+    }
+];
+
+</script>
+    
+    <script>
+        // ---------------- VOCABULARY MODE ----------------
+        const chiEl = document.getElementById('chi-text');
+        const pinEl = document.getElementById('pin-text');
+        const meanEl = document.getElementById('mean-text');
+        const exCnEl = document.getElementById('ex-cn-text');
+        const exEnEl = document.getElementById('ex-en-text');
+        const exViEl = document.getElementById('ex-vi-text');
+        const cardEl = document.getElementById('idiom-card');
+        const counterEl = document.getElementById('counter-text');
+
+        let unlearnedIndices = [];
+        let totalWords = 0;
+        let wordsLearned = 0;
+
+        function init() {
+            if (!idioms || idioms.length === 0) return;
+            totalWords = idioms.length;
+            resetUnlearned();
+            document.getElementById('vocab-mode').style.display = 'flex';
+            document.getElementById('quiz-mode').style.display = 'none';
+            nextIdiom(true);
+        }
+
+        function resetUnlearned() {
+            unlearnedIndices = [];
+            for(let i=0; i<totalWords; i++) unlearnedIndices.push(i);
+            wordsLearned = 0;
+        }
+
+        function getNextIdiom() {
+            if (unlearnedIndices.length === 0) {
+                // Hết từ -> Chuyển sang phần bài tập
+                document.getElementById('vocab-mode').style.display = 'none';
+                document.getElementById('quiz-mode').style.display = 'flex';
+                startQuiz();
+                return null;
+            }
+            
+            let randPos = Math.floor(Math.random() * unlearnedIndices.length);
+            let targetIndex = unlearnedIndices[randPos];
+            unlearnedIndices.splice(randPos, 1);
+            wordsLearned++;
+            return idioms[targetIndex];
+        }
+
+        function displayIdiom(item) {
+            if (!item) return;
+            chiEl.textContent = item.chinese;
+            pinEl.textContent = item.pinyin;
+            meanEl.textContent = item.meaning;
+            exCnEl.textContent = item.example_cn;
+            exEnEl.textContent = item.example_en;
+            exViEl.textContent = item.example_vi;
+            counterEl.textContent = `${wordsLearned} / ${totalWords} (Còn lại: ${totalWords - wordsLearned})`;
+        }
+
+        function nextIdiom(isFirstLoad = false) {
+            let nextItem = getNextIdiom();
+            if (!nextItem) return; // Đã chuyển sang quiz
+
+            if (!isFirstLoad) {
+                cardEl.classList.add('fade-out');
+                setTimeout(() => {
+                    displayIdiom(nextItem);
+                    cardEl.classList.remove('fade-out');
+                    cardEl.classList.add('fade-in');
+                    setTimeout(() => cardEl.classList.remove('fade-in'), 250);
+                }, 250);
+            } else {
+                displayIdiom(nextItem);
+            }
+        }
+
+        // ---------------- QUIZ MODE ----------------
+        let currentQIndex = 0;
+
+        function startQuiz() {
+            if(typeof exercises === 'undefined' || exercises.length === 0) {
+                alert("Bạn đã học xong! Bắt đầu lại vòng mới nhé!");
+                init();
+                return;
+            }
+            currentQIndex = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if(currentQIndex >= exercises.length) {
+                alert("🎉 Tuyệt vời! Bạn đã hoàn thành xuất sắc toàn bộ phần Học từ và Luyện tập. Nhấn OK để học lại từ đầu!");
+                init();
+                return;
+            }
+            
+            document.getElementById('quiz-counter').textContent = `${currentQIndex + 1} / ${exercises.length}`;
+            let q = exercises[currentQIndex];
+            document.getElementById('q-text').innerHTML = q.question;
+            
+            let optionsHtml = "";
+            q.options.forEach((opt, idx) => {
+                optionsHtml += `<button class="opt-btn" onclick="checkAnswer(${idx})">${opt}</button>`;
+            });
+            
+            document.getElementById('q-options').innerHTML = optionsHtml;
+            document.getElementById('q-explanation').style.display = 'none';
+            document.getElementById('next-q-btn').style.display = 'none';
+        }
+
+        function checkAnswer(selectedIdx) {
+            let q = exercises[currentQIndex];
+            let btns = document.querySelectorAll('.opt-btn');
+            btns.forEach(b => b.disabled = true); 
+            
+            if(selectedIdx === q.answer) {
+                btns[selectedIdx].style.background = 'rgba(52, 211, 153, 0.2)';
+                btns[selectedIdx].style.borderColor = 'var(--vi-color)';
+            } else {
+                btns[selectedIdx].style.background = 'rgba(239, 68, 68, 0.2)';
+                btns[selectedIdx].style.borderColor = '#ef4444';
+                btns[q.answer].style.background = 'rgba(52, 211, 153, 0.2)';
+                btns[q.answer].style.borderColor = 'var(--vi-color)';
+            }
+            
+            document.getElementById('q-explanation').innerHTML = "<strong>Giải thích:</strong><br>" + q.explanation;
+            document.getElementById('q-explanation').style.display = 'block';
+            document.getElementById('next-q-btn').style.display = 'block';
+        }
+
+        function nextQuestion() { currentQIndex++; showQuestion(); }
+        
+        function forceStartQuiz() {
+            document.getElementById('vocab-mode').style.display = 'none';
+            document.getElementById('quiz-mode').style.display = 'flex';
+            startQuiz();
+        }
+
+        function backToVocab() {
+            document.getElementById('vocab-mode').style.display = 'flex';
+            document.getElementById('quiz-mode').style.display = 'none';
+        }
+        
+        init();
+    </script>
+</body>
+</html>
+
